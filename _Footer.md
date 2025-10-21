@@ -1,11 +1,12 @@
 # Community Lottery
 
 ## Team Members <br/>
-- Andrew Adrian Ansah(Andrewad): AAAA47
-- Diepreye Charles-Daniel(Diepreye): Diepreyecd
-- Cleopatra Shose Shayo(Cshayo): Cshayo
+- Andrew Adrian Ansah(andrewad): AAAA47
+- Diepreye Charles-Daniel(diepreye): Diepreyecd
+- Cleopatra Shose Shayo(cshayo): Cshayo
 - Jeremy Ajoku Chijindu(jajoku): Jeremy-A-99
-
+- Ugonna Akpulonu(akpulonu): Zirconwings
+- Temiloluwa Adeboye(tadeboye): QuanTem19
 
 ## Deliverables <br/>
 - CRC cards
