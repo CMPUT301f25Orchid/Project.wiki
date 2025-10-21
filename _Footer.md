@@ -1,6 +1,6 @@
 # Community Lottery
 
-##Team Members
+##Team Members<br/>
 -Andrew Adrian Ansah(Andrewad): AAAA47
 
 
