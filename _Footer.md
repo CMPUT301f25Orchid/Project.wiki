@@ -5,4 +5,4 @@
 
 
 ## Deliverables <br/>
--CRC cards
+- CRC cards
