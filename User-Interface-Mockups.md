@@ -1,5 +1,3 @@
-# Story Board Screen Descriptions
-
 ## Entrant Functionality Map
 <img width="1080" alt="Entrant Functionality Map" src="https://github.com/user-attachments/assets/a7b5b3f3-9f9f-4dc0-85f3-b537afdfc061" />
 
