@@ -6,7 +6,7 @@
 - Cleopatra Shose Shayo(cshayo): Cshayo
 - Jeremy Ajoku Chijindu(jajoku): Jeremy-A-99
 - Ugonna Akpulonu(akpulonu): Zirconwings
-- Temiloluwa Adeboye(tadeboye): QuanTem19
+- Temiloluwa Adeboye(tadeboye): Temiloluwadeboye
 
 ## Deliverables <br/>
 - CRC cards
