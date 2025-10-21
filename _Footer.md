@@ -6,3 +6,5 @@
 
 ## Deliverables <br/>
 - CRC cards
+- Product Backlog
+- User Interface Mockups and Storyboard Sequences
