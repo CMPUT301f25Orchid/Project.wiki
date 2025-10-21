@@ -1,7 +1,8 @@
 # Community Lottery
 
 ## Team Members <br/>
--Andrew Adrian Ansah(Andrewad): AAAA47
+- Andrew Adrian Ansah(Andrewad): AAAA47
 
 
-## Deliverables
+## Deliverables <br/>
+-CRC cards
