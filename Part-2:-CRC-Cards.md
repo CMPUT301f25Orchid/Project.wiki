@@ -1,44 +1,109 @@
+## **Auth & Device Management**
+
+### **AuthManager (Controller)**
+
+| **Responsibilities**                                                             | **Collaborators**                               |
+| -------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Generate or retrieve the current device’s unique ID via `DevicePrefsManager`.    | `DevicePrefsManager`                            |
+| Ensure a user record exists in Firestore (`UserDB`, `EntrantDB`, `OrganizerDB`). | `UserDB`, `EntrantDB`, `OrganizerDB`, `AdminDB` |
+| Determine active role (entrant / organizer / admin).                             | `EntrantDB`, `OrganizerDB`                      |
+| Promote a user to organizer role when creating an event.                         | `OrganizerDB`                                   |
+
+---
+
+### **DevicePrefsManager (Utility)**
+
+| **Responsibilities**                                            | **Collaborators**                |
+| --------------------------------------------------------------- | -------------------------------- |
+| Generate a persistent UUID and store it in `SharedPreferences`. | `AuthManager`                    |
+| Return cached deviceId on future app launches.                  | All controllers needing identity |
+
+---
+
+---
+
+## **User & Roles**
+
+### **User (Model)**
+
+| **Responsibilities**                                             | **Collaborators**                     |
+| ---------------------------------------------------------------- | ------------------------------------- |
+| Store shared user info (name, email, phone, fcmToken, deviceId). | `UserDB`, `AuthManager`               |
+| Link to specific role documents (Entrant / Organizer / Admin).   | `EntrantDB`, `OrganizerDB`, `AdminDB` |
+
+---
+
+### **Entrant (Model)**
+
+| **Responsibilities**                                         | **Collaborators**                             |
+| ------------------------------------------------------------ | --------------------------------------------- |
+| Represent a participant using deviceId.                      | `EntrantDB`, `User`                           |
+| Maintain participation history and notification preferences. | `LotteryController`, `NotificationController` |
+
+---
+
+### **Organizer (Model)**
+
+| **Responsibilities**                   | **Collaborators**            |
+| -------------------------------------- | ---------------------------- |
+| Represent organizer role via deviceId. | `OrganizerDB`, `AuthManager` |
+| Track list of created events.          | `EventDB`, `EventController` |
+
+---
+
+### **Admin (Model)**
+
+| **Responsibilities**                                         | **Collaborators**            |
+| ------------------------------------------------------------ | ---------------------------- |
+| Represent system admin (basic moderation features optional). | `AdminDB`                    |
+| Manage removal of users/events (future feature).             | `AdminController` *(future)* |
+
+---
+
+---
+
 ## **Event Module**
 
 ### **Event (Model)**
 
-| **Responsibilities**                                                                                     | **Collaborators**                      |
-| -------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| Store event details (`title`, `description`, `capacity`, `dates`, `price`, `posterPath`, `qrSlug`, etc.) | `EventDB`, `Organizer`                 |
-| Maintain lists (`waitingList`, `invitedList`, `enrolledList`, `cancelledList`) keyed by deviceId         | `EventController`, `LotteryController` |
-| Enforce registration state (open / closed / filled)                                                      | `EventController`                      |
+| **Responsibilities**                                                                       | **Collaborators**                      |
+| ------------------------------------------------------------------------------------------ | -------------------------------------- |
+| Store event info (`title`, `desc`, `capacity`, `dates`, `price`, `posterPath`, `qrSlug`).  | `EventDB`, `Organizer`                 |
+| Maintain participant lists: `waitingList`, `invitedList`, `enrolledList`, `cancelledList`. | `EventController`, `LotteryController` |
+| Control registration state (open / closed / full).                                         | `EventController`                      |
 
 ---
 
 ### **EventActivity / EventDetailActivity (View)**
 
-| **Responsibilities**               | **Collaborators**    |
-| ---------------------------------- | -------------------- |
-| Display event details and poster   | `EventController`    |
-| Allow entrant to join waiting list | `WaitlistController` |
-| Show registration countdown        | `EventController`    |
+| **Responsibilities**                      | **Collaborators**    |
+| ----------------------------------------- | -------------------- |
+| Display event details and poster image.   | `EventController`    |
+| Allow entrants to join or leave waitlist. | `WaitlistController` |
+| Show registration countdown.              | `EventController`    |
 
 ---
 
 ### **EventController (Controller)**
 
-| **Responsibilities**                       | **Collaborators**                         |
-| ------------------------------------------ | ----------------------------------------- |
-| Create, update, and publish events         | `Organizer`, `EventDB`                    |
-| Generate and attach unique QR slug         | `QRService`                               |
-| Manage poster upload/update                | `StorageConnector`                        |
-| Provide event list (public + by organizer) | `EventDB`                                 |
-| Handle waitlist counter updates            | `WaitlistController`, `LotteryController` |
+| **Responsibilities**                           | **Collaborators**                         |
+| ---------------------------------------------- | ----------------------------------------- |
+| Create, update, and publish events.            | `Organizer`, `EventDB`                    |
+| Generate and attach QR slug.                   | `QRService`                               |
+| Handle poster upload.                          | `StorageConnector`                        |
+| Provide event lists (public or by organizer).  | `EventDB`, `OrganizerController`          |
+| Update counters after join/leave or draw.      | `WaitlistController`, `LotteryController` |
+| Verify organizer’s deviceId via `AuthManager`. | `AuthManager`                             |
 
 ---
 
 ### **EventDB (Database)**
 
-| **Responsibilities**                                        | **Collaborators**                         |
-| ----------------------------------------------------------- | ----------------------------------------- |
-| CRUD for `Event` objects in Firestore                       | `EventController`                         |
-| Persist internal lists (`waitingList`, `invitedList`, etc.) | `WaitlistController`, `LotteryController` |
-| Query events by organizer or public status                  | `OrganizerController`                     |
+| **Responsibilities**                                                         | **Collaborators**                         |
+| ---------------------------------------------------------------------------- | ----------------------------------------- |
+| CRUD for events in Firestore.                                                | `EventController`                         |
+| Atomically update embedded lists (waiting / invited / enrolled / cancelled). | `WaitlistController`, `LotteryController` |
+| Query events by organizer or public status.                                  | `OrganizerController`                     |
 
 ---
 
@@ -46,48 +111,41 @@
 
 ## **Entrant Module**
 
-### **Entrant (Model)**
-
-| **Responsibilities**                                           | **Collaborators**                             |
-| -------------------------------------------------------------- | --------------------------------------------- |
-| Store entrant profile (name, email, phone, deviceId, fcmToken) | `EntrantDB`, `User`                           |
-| Maintain participation history and notification preferences    | `LotteryController`, `NotificationController` |
-
----
-
 ### **EntrantProfileActivity (View)**
 
-| **Responsibilities**                                    | **Collaborators**   |
-| ------------------------------------------------------- | ------------------- |
-| Display entrant profile info                            | `ProfileController` |
-| Allow profile edits and notification preference toggles | `ProfileController` |
+| **Responsibilities**                            | **Collaborators**   |
+| ----------------------------------------------- | ------------------- |
+| Show entrant profile details.                   | `ProfileController` |
+| Allow profile editing and notification toggles. | `ProfileController` |
 
 ---
 
 ### **ProfileController (Controller)**
 
-| **Responsibilities**                        | **Collaborators**        |
-| ------------------------------------------- | ------------------------ |
-| Fetch/update entrant profile                | `EntrantDB`              |
-| Manage opt-in/opt-out notification settings | `NotificationController` |
+| **Responsibilities**                   | **Collaborators**        |
+| -------------------------------------- | ------------------------ |
+| Fetch and update entrant profile data. | `EntrantDB`              |
+| Manage notification opt-in/out flags.  | `NotificationController` |
+| Identify current deviceId.             | `AuthManager`            |
 
 ---
 
 ### **EntrantDB (Database)**
 
-| **Responsibilities**                                     | **Collaborators**                        |
-| -------------------------------------------------------- | ---------------------------------------- |
-| CRUD for entrant profiles in Firestore keyed by deviceId | `ProfileController`, `LotteryController` |
+| **Responsibilities**                     | **Collaborators**                                       |
+| ---------------------------------------- | ------------------------------------------------------- |
+| CRUD for entrant docs keyed by deviceId. | `ProfileController`, `LotteryController`, `AuthManager` |
 
 ---
 
 ### **WaitlistController (Controller)**
 
-| **Responsibilities**                                    | **Collaborators**             |
-| ------------------------------------------------------- | ----------------------------- |
-| Join/leave waiting list (validates registration period) | `Event`, `EventDB`, `AppAuth` |
-| Attach deviceId and optional geolocation                | `GeoService`                  |
-| Update event waitlist counters                          | `EventController`             |
+| **Responsibilities**                          | **Collaborators**           |
+| --------------------------------------------- | --------------------------- |
+| Add/remove entrant from event’s waiting list. | `Event`, `EventDB`          |
+| Validate registration window before join.     | `EventController`           |
+| Attach deviceId and optional geolocation.     | `AuthManager`, `GeoService` |
+| Update waitlist counters.                     | `EventController`           |
 
 ---
 
@@ -95,40 +153,32 @@
 
 ## **Organizer Module**
 
-### **Organizer (Model)**
-
-| **Responsibilities**                   | **Collaborators**          |
-| -------------------------------------- | -------------------------- |
-| Represent event organizer via deviceId | `OrganizerDB`, `User`      |
-| Maintain list of created event IDs     | `Event`, `EventController` |
-
----
-
 ### **OrganizerDashboardActivity (View)**
 
-| **Responsibilities**                    | **Collaborators**                        |
-| --------------------------------------- | ---------------------------------------- |
-| Display organizer’s events and entrants | `OrganizerController`, `EventController` |
-| Run lottery draw                        | `LotteryController`                      |
+| **Responsibilities**                          | **Collaborators**                        |
+| --------------------------------------------- | ---------------------------------------- |
+| Display organizer’s events and entrant lists. | `OrganizerController`, `EventController` |
+| Allow running draws and viewing results.      | `LotteryController`                      |
 
 ---
 
 ### **OrganizerController (Controller)**
 
-| **Responsibilities**                          | **Collaborators**            |
-| --------------------------------------------- | ---------------------------- |
-| Manage organizer events (create/edit/publish) | `EventController`, `EventDB` |
-| View waitlist/invited lists                   | `EventDB`                    |
-| Run lottery and handle replacements           | `LotteryController`          |
+| **Responsibilities**                               | **Collaborators**            |
+| -------------------------------------------------- | ---------------------------- |
+| Manage organizer’s events (create, edit, publish). | `EventController`, `EventDB` |
+| View waiting / invited / enrolled lists.           | `EventDB`                    |
+| Run lottery draws & replacements.                  | `LotteryController`          |
+| Verify role and ownership.                         | `AuthManager`                |
 
 ---
 
 ### **OrganizerDB (Database)**
 
-| **Responsibilities**                      | **Collaborators**     |
-| ----------------------------------------- | --------------------- |
-| CRUD organizer details keyed by deviceId  | `OrganizerController` |
-| Track list of events created by organizer | `EventDB`             |
+| **Responsibilities**                            | **Collaborators**                    |
+| ----------------------------------------------- | ------------------------------------ |
+| CRUD organizer info keyed by deviceId.          | `OrganizerController`, `AuthManager` |
+| Maintain event references created by organizer. | `EventDB`                            |
 
 ---
 
@@ -138,39 +188,40 @@
 
 ### **LotterySystem (Model)**
 
-| **Responsibilities**                                      | **Collaborators**              |
-| --------------------------------------------------------- | ------------------------------ |
-| Manage draws, invitations, and replacements               | `LotteryController`, `EventDB` |
-| Store draw metadata (timestamp, sample size, random seed) | `DrawService`                  |
+| **Responsibilities**                                                  | **Collaborators**                  |
+| --------------------------------------------------------------------- | ---------------------------------- |
+| Represent a lottery instance (draw metadata, sample size, timestamp). | `LotteryController`, `DrawService` |
+| Manage invitation state transitions.                                  | `EventDB`                          |
 
 ---
 
 ### **LotteryController (Controller)**
 
-| **Responsibilities**                   | **Collaborators**        |
-| -------------------------------------- | ------------------------ |
-| Run lottery draw (sample entrants)     | `DrawService`, `EventDB` |
-| Send invitations to winners            | `NotificationController` |
-| Handle accept/decline and replacements | `EventDB`, `EntrantDB`   |
-| Notify organizer when capacity reached | `OrganizerController`    |
+| **Responsibilities**                                | **Collaborators**        |
+| --------------------------------------------------- | ------------------------ |
+| Run random draw on waiting list (respect capacity). | `DrawService`, `EventDB` |
+| Create invitation entries in event doc.             | `EventDB`, `EntrantDB`   |
+| Handle accept/decline & replacement draws.          | `EventDB`                |
+| Notify entrants and organizer of results.           | `NotificationController` |
+| Validate organizer permissions.                     | `AuthManager`            |
 
 ---
 
 ### **InvitationsInboxActivity (View)**
 
-| **Responsibilities**         | **Collaborators**              |
-| ---------------------------- | ------------------------------ |
-| Display entrant invitations  | `LotteryController`, `EventDB` |
-| Allow user to accept/decline | `LotteryController`            |
+| **Responsibilities**                           | **Collaborators**              |
+| ---------------------------------------------- | ------------------------------ |
+| Display entrant’s invitations with countdowns. | `LotteryController`, `EventDB` |
+| Allow entrant to accept or decline.            | `LotteryController`            |
 
 ---
 
 ### **DrawService (Utility)**
 
-| **Responsibilities**                | **Collaborators**   |
-| ----------------------------------- | ------------------- |
-| Randomly select entrants uniformly  | `LotteryController` |
-| Ensure sampling without replacement | `EventDB`           |
+| **Responsibilities**                                 | **Collaborators**              |
+| ---------------------------------------------------- | ------------------------------ |
+| Randomly select entrants uniformly (no replacement). | `LotteryController`            |
+| Return a replacement queue for declines.             | `LotteryController`, `EventDB` |
 
 ---
 
@@ -180,77 +231,58 @@
 
 ### **NotificationController (Controller)**
 
-| **Responsibilities**                              | **Collaborators**           |
-| ------------------------------------------------- | --------------------------- |
-| Send notifications for lottery results (win/lose) | `FCMConnector`, `EntrantDB` |
-| Handle organizer broadcast messages               | `OrganizerController`       |
-| Respect entrant opt-out settings                  | `EntrantDB`                 |
+| **Responsibilities**                  | **Collaborators**           |
+| ------------------------------------- | --------------------------- |
+| Send “win/lose/invite” notifications. | `FCMConnector`, `EntrantDB` |
+| Handle organizer broadcast messages.  | `OrganizerController`       |
+| Respect entrant opt-out settings.     | `EntrantDB`                 |
 
 ---
 
-### **FCMConnector (Service)**
+### **FCMConnector (Service)** *(optional mid-term)*
 
-| **Responsibilities**                | **Collaborators**        |
-| ----------------------------------- | ------------------------ |
-| Send push notifications to entrants | `NotificationController` |
-| Register device tokens              | `EntrantDB`              |
-
----
+| **Responsibilities**                 | **Collaborators**        |
+| ------------------------------------ | ------------------------ |
+| Register and send FCM push messages. | `NotificationController` |
+| Report delivery status (optional).   | —                        |
 
 ---
 
-## **AppAuth & Utilities**
-
-### **AppAuth (Controller)**
-
-| **Responsibilities**                        | **Collaborators**       |
-| ------------------------------------------- | ----------------------- |
-| Authenticate users anonymously via Firebase | `FirebaseAuthConnector` |
-| Assign roles based on deviceId mapping      | `UserDB`                |
-| Provide current user’s deviceId             | `DeviceService`         |
-
 ---
 
-### **DeviceService (Utility)**
-
-| **Responsibilities**                   | **Collaborators**     |
-| -------------------------------------- | --------------------- |
-| Retrieve Android device ID securely    | `AppAuth`             |
-| Link device ID to user/entrant profile | `UserDB`, `EntrantDB` |
-
----
+## **Supporting Utilities & Services**
 
 ### **QRService (Utility)**
 
-| **Responsibilities**              | **Collaborators**                        |
-| --------------------------------- | ---------------------------------------- |
-| Generate/scan QR codes for events | `EventController`, `OrganizerController` |
-| Attach QR slug to event document  | `EventDB`                                |
+| **Responsibilities**                      | **Collaborators**                        |
+| ----------------------------------------- | ---------------------------------------- |
+| Generate QR codes for event deep links.   | `EventController`, `OrganizerController` |
+| Decode scanned QR to fetch event details. | `EventController`                        |
 
 ---
 
 ### **StorageConnector (Service)**
 
-| **Responsibilities**                              | **Collaborators**                        |
-| ------------------------------------------------- | ---------------------------------------- |
-| Upload/retrieve event posters in Firebase Storage | `EventController`, `OrganizerController` |
+| **Responsibilities**                                     | **Collaborators**                        |
+| -------------------------------------------------------- | ---------------------------------------- |
+| Upload and retrieve event posters from Firebase Storage. | `EventController`, `OrganizerController` |
 
 ---
 
 ### **FirestoreConnector (Utility)**
 
-| **Responsibilities**                       | **Collaborators**      |
-| ------------------------------------------ | ---------------------- |
-| Provide shared Firestore instance          | All `*DB` classes      |
-| Manage snapshot listeners and transactions | `EventDB`, `EntrantDB` |
+| **Responsibilities**                              | **Collaborators**      |
+| ------------------------------------------------- | ---------------------- |
+| Initialize and provide shared Firestore instance. | All `*DB` classes      |
+| Manage transactions and snapshot listeners.       | `EventDB`, `EntrantDB` |
 
 ---
 
-### **GeoService (Optional)**
+### **GeoService (Optional Utility)**
 
-| **Responsibilities**                         | **Collaborators**    |
-| -------------------------------------------- | -------------------- |
-| Fetch device location when joining waitlist  | `WaitlistController` |
-| Verify entrant region eligibility (optional) | `EventController`    |
+| **Responsibilities**                             | **Collaborators**    |
+| ------------------------------------------------ | -------------------- |
+| Fetch device geolocation on join.                | `WaitlistController` |
+| Validate entrant distance from event (optional). | `EventController`    |
 
 ---
