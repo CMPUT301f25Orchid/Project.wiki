@@ -1,27 +1,28 @@
 ## Entrant Functionality Map
-<img width="1080" alt="Entrant Functionality Map" src="https://github.com/user-attachments/assets/a7b5b3f3-9f9f-4dc0-85f3-b537afdfc061" />
+<img width="4396" height="4210" alt="Entrant Functionality Map" src="https://github.com/user-attachments/assets/a53ec30e-b59d-48eb-b0c6-9b3176e9102f" />
 
 ***
 
 ## Organizer Functionality Map
-<img width="1080" alt="Untitled (1)" src="https://github.com/user-attachments/assets/920fdcf0-c978-410b-a815-a88a525d85fb" />
+<img width="4714" height="5072" alt="Organizer Functionality Map" src="https://github.com/user-attachments/assets/6ea85166-50be-48ac-80bb-014389aed903" />
 
 ***
 
 ## Admin Functionality Map
-<img width="1080" alt="Untitled (2)" src="https://github.com/user-attachments/assets/85b93090-80b3-45e8-8c54-c8a21a45aa01" />
+<img width="2959" height="3211" alt="Admin Functionality Map" src="https://github.com/user-attachments/assets/21bb30fc-d10c-4e11-a3e2-ab7827a53ceb" />
 
 ***
 
 ## Login/Sign-up Functionality
-<img width="1080" alt="Untitled (3)" src="https://github.com/user-attachments/assets/a2727ba1-9d69-4220-a112-aa2d863e66c7" />
+<img width="3156" height="2019" alt="Login/Sign-up Functionality" src="https://github.com/user-attachments/assets/59ff6d74-d922-447d-8cf7-a846ff254558" />
 
 ***
 
 ## Profile Viewing and Editing Functionality
-<img width="1080" alt="Untitled (4)" src="https://github.com/user-attachments/assets/bdeb772f-5ba6-4c08-a0c7-641dda6e8a3e" />
+<img width="3205" height="2918" alt="Profile Viewing and Editing Functionality" src="https://github.com/user-attachments/assets/dc9842ce-465c-4dca-b70a-583a84bd67bc" />
 
 ***
 
 ## Screen Descriptions
-<img width="1080" alt="Untitled (5)" src="https://github.com/user-attachments/assets/6c5e6d9f-f0c6-4bab-a28a-a8d3cc51cf89" />
+<img width="2161" height="7439" alt="Screen Descriptions" src="https://github.com/user-attachments/assets/cb393aae-d77b-46f0-959a-99c85eafd94a" />
+
