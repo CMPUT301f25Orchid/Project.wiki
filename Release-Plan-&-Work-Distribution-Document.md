@@ -294,9 +294,7 @@ Pulled from the team capacity and backlog files.
 
 ### **Total User Stories:** 47
 
-- **Done:** Majority across iterations 1–5
-- **In Progress:** 3
-- **Todo:** 5
+- **Done:** Majority across iterations 1–6
 
 ### **Risk Distribution**
 
