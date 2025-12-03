@@ -143,14 +143,14 @@ Iteration 5 delivered **notification**, **event status**, and several high-risk 
 | --------------- | ------------------------------------------------------ | ----------------------- | ----------- | ---- | ------ |
 | **US-01.04.02** | [https://github.com/CMPUT301f25Orchid/Project/issues/10](https://github.com/CMPUT301f25Orchid/Project/issues/10) | DIEPREYECD              | Done        | 4    | High   |
 | **US-02.02.03** | [https://github.com/CMPUT301f25Orchid/Project/issues/24](https://github.com/CMPUT301f25Orchid/Project/issues/24) | Zirconwings             | Done        | 4    | High   |
-| **US-01.02.03** | [https://github.com/CMPUT301f25Orchid/Project/issues/7](https://github.com/CMPUT301f25Orchid/Project/issues/7)   | Jeremy                  | Todo        | 2    | Low    |
-| **US-03.03.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/41](https://github.com/CMPUT301f25Orchid/Project/issues/41) | Jeremy                  | Todo        | 1    | Low    |
-| **US-03.04.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/42](https://github.com/CMPUT301f25Orchid/Project/issues/42) | Temiloluwa              | Todo        | 2    | Low    |
-| **US-03.05.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/43](https://github.com/CMPUT301f25Orchid/Project/issues/43) | Temiloluwa              | Todo        | 2    | Low    |
-| **US-03.06.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/44](https://github.com/CMPUT301f25Orchid/Project/issues/44) | Jeremy                  | Todo        | 2    | Low    |
-| **US-03.08.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/46](https://github.com/CMPUT301f25Orchid/Project/issues/46) | AAAA477                 | In Progress | 2    | Medium |
-| **US-03.02.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/40](https://github.com/CMPUT301f25Orchid/Project/issues/40) | cshayo                  | In Progress | 1    | Low    |
-| **US-03.01.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/39](https://github.com/CMPUT301f25Orchid/Project/issues/39) | cshayo                  | In Progress | 1    | Low    |
+| **US-01.02.03** | [https://github.com/CMPUT301f25Orchid/Project/issues/7](https://github.com/CMPUT301f25Orchid/Project/issues/7)   | Jeremy                  | Done        | 2    | Low    |
+| **US-03.03.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/41](https://github.com/CMPUT301f25Orchid/Project/issues/41) | Jeremy                  | Done        | 1    | Low    |
+| **US-03.04.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/42](https://github.com/CMPUT301f25Orchid/Project/issues/42) | Temiloluwa              | Done        | 2    | Low    |
+| **US-03.05.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/43](https://github.com/CMPUT301f25Orchid/Project/issues/43) | Temiloluwa              | Done        | 2    | Low    |
+| **US-03.06.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/44](https://github.com/CMPUT301f25Orchid/Project/issues/44) | Jeremy                  | Done        | 2    | Low    |
+| **US-03.08.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/46](https://github.com/CMPUT301f25Orchid/Project/issues/46) | AAAA477                 | Done        | 2    | Medium |
+| **US-03.02.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/40](https://github.com/CMPUT301f25Orchid/Project/issues/40) | cshayo                  | Done        | 1    | Low    |
+| **US-03.01.01** | [https://github.com/CMPUT301f25Orchid/Project/issues/39](https://github.com/CMPUT301f25Orchid/Project/issues/39) | cshayo                  | Done        | 1    | Low    |
 | **US-02.02.02** | [https://github.com/CMPUT301f25Orchid/Project/issues/23](https://github.com/CMPUT301f25Orchid/Project/issues/23) | DIEPREYECD, Zirconwings | Done        | 4    | High   |
 
 ### **Iteration Summary**
